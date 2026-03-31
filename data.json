@@ -1,0 +1,122 @@
+[
+    {
+        "id": 1001,
+        "name": "Amina Okafor",
+        "course": "Computer Science",
+        "cwa": 87.45
+    },
+    {
+        "id": 1002,
+        "name": "David Mensah",
+        "course": "Electrical Engineering",
+        "cwa": 72.3
+    },
+    {
+        "id": 1003,
+        "name": "Fatima Al-Rashid",
+        "course": "Mathematics",
+        "cwa": 93.1
+    },
+    {
+        "id": 1004,
+        "name": "John Appiah",
+        "course": "Computer Science",
+        "cwa": 58.75
+    },
+    {
+        "id": 1005,
+        "name": "Grace Nkrumah",
+        "course": "Business Administration",
+        "cwa": 64.2
+    },
+    {
+        "id": 1006,
+        "name": "Kwame Asante",
+        "course": "Mechanical Engineering",
+        "cwa": 45.6
+    },
+    {
+        "id": 1007,
+        "name": "Sarah Johnson",
+        "course": "Information Technology",
+        "cwa": 78.9
+    },
+    {
+        "id": 1008,
+        "name": "Emmanuel Boateng",
+        "course": "Computer Science",
+        "cwa": 91.25
+    },
+    {
+        "id": 1009,
+        "name": "Priya Sharma",
+        "course": "Data Science",
+        "cwa": 85.0
+    },
+    {
+        "id": 1010,
+        "name": "Michael Owusu",
+        "course": "Electrical Engineering",
+        "cwa": 39.8
+    },
+    {
+        "id": 1011,
+        "name": "Abena Darko",
+        "course": "Mathematics",
+        "cwa": 71.55
+    },
+    {
+        "id": 1012,
+        "name": "Chen Wei",
+        "course": "Computer Science",
+        "cwa": 96.4
+    },
+    {
+        "id": 1013,
+        "name": "Kofi Mensah",
+        "course": "Business Administration",
+        "cwa": 52.1
+    },
+    {
+        "id": 1014,
+        "name": "Olivia Acheampong",
+        "course": "Information Technology",
+        "cwa": 67.85
+    },
+    {
+        "id": 1015,
+        "name": "Yusuf Ibrahim",
+        "course": "Mechanical Engineering",
+        "cwa": 74.3
+    },
+    {
+        "id": 1016,
+        "name": "Rita Ankomah",
+        "course": "Data Science",
+        "cwa": 82.6
+    },
+    {
+        "id": 1017,
+        "name": "Daniel Tetteh",
+        "course": "Computer Science",
+        "cwa": 48.9
+    },
+    {
+        "id": 1018,
+        "name": "Esi Kumah",
+        "course": "Mathematics",
+        "cwa": 55.4
+    },
+    {
+        "id": 1019,
+        "name": "Ahmed Hassan",
+        "course": "Electrical Engineering",
+        "cwa": 88.75
+    },
+    {
+        "id": 1020,
+        "name": "Linda Adjei",
+        "course": "Business Administration",
+        "cwa": 61.9
+    }
+]
