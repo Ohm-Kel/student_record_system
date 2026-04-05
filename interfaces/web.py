@@ -217,6 +217,39 @@ with st.sidebar:
         st.caption("No records yet.")
 
     st.markdown("---")
+    st.markdown("##### Switch Interface")
+
+    def _launch_console():
+        """Launch the CLI in a new terminal window."""
+        import subprocess
+        project_root = os.path.join(os.path.dirname(__file__), "..")
+        main_path = os.path.normpath(os.path.join(project_root, "main.py"))
+        subprocess.Popen(
+            f'start cmd /k python "{main_path}" --cli',
+            shell=True, cwd=os.path.normpath(project_root),
+        )
+
+    def _launch_gui():
+        """Launch the Tkinter GUI in a separate process."""
+        import subprocess
+        project_root = os.path.join(os.path.dirname(__file__), "..")
+        main_path = os.path.normpath(os.path.join(project_root, "main.py"))
+        subprocess.Popen(
+            [sys.executable, main_path, "--gui"],
+            cwd=os.path.normpath(project_root),
+        )
+
+    col_a, col_b = st.columns(2)
+    with col_a:
+        if st.button("🖥️ Console", width="stretch", help="Open CLI in a new terminal window"):
+            _launch_console()
+            st.toast("Console mode launched in a new terminal window!", icon="🖥️")
+    with col_b:
+        if st.button("🪟 Desktop", width="stretch", help="Open Tkinter GUI window"):
+            _launch_gui()
+            st.toast("Desktop GUI launched!", icon="🪟")
+
+    st.markdown("---")
     st.caption("Built with Streamlit + Python")
 
 
@@ -279,7 +312,7 @@ if page == "📊 Dashboard":
             ).configure_view(
                 strokeWidth=0,
             )
-            st.altair_chart(chart, use_container_width=True)
+            st.altair_chart(chart, width="stretch")
 
         with col_right:
             st.markdown("### 🏆 Top 5 Students")
@@ -323,7 +356,7 @@ if page == "📊 Dashboard":
                 ), legend=alt.Legend(orient="bottom", columns=2, labelFontSize=11)),
                 tooltip=["Grade", "Count"],
             ).properties(height=260)
-            st.altair_chart(pie_chart, use_container_width=True)
+            st.altair_chart(pie_chart, width="stretch")
 
 
 # ---------------------------------------------------------------------------
@@ -369,7 +402,7 @@ elif page == "👥 All Students":
             return [""] * 3 + [bg]
 
         styled_df = df.style.apply(highlight_cwa, axis=1).format({"CWA": "{:.2f}"})
-        st.dataframe(styled_df, use_container_width=True, height=500)
+        st.dataframe(styled_df, width="stretch", height=500)
 
         st.caption(f"Showing {len(df)} of {len(students)} record(s)")
 
@@ -396,7 +429,7 @@ elif page == "➕ Add Student":
                                       placeholder="e.g. 75.50")
 
         st.markdown("")
-        submitted = st.form_submit_button("➕  Add Student", use_container_width=True)
+        submitted = st.form_submit_button("➕  Add Student", width="stretch")
 
         if submitted:
             if new_id is None or not new_name or not new_course or new_cwa is None:
@@ -439,7 +472,7 @@ elif page == "✏️ Edit Student":
                                            step=0.01, value=float(student["cwa"]), format="%.2f")
 
             st.markdown("")
-            submitted = st.form_submit_button("💾  Save Changes", use_container_width=True)
+            submitted = st.form_submit_button("💾  Save Changes", width="stretch")
 
             if submitted:
                 ok, msg = svc.update_student(
@@ -486,7 +519,7 @@ elif page == "🗑️ Delete Student":
         st.markdown("")
         col1, col2, _ = st.columns([1, 1, 3])
         with col1:
-            if st.button("🗑️  Delete", type="primary", use_container_width=True):
+            if st.button("🗑️  Delete", type="primary", width="stretch"):
                 ok, msg = svc.delete_student(student["id"])
                 if ok:
                     st.success(f"✅ {msg}")
@@ -494,7 +527,7 @@ elif page == "🗑️ Delete Student":
                 else:
                     st.error(f"❌ {msg}")
         with col2:
-            if st.button("Cancel", use_container_width=True):
+            if st.button("Cancel", width="stretch"):
                 st.rerun()
 
 
@@ -532,7 +565,7 @@ elif page == "🔍 Search":
                 return [""] * 3 + [bg]
 
             styled_df = df.style.apply(highlight_cwa, axis=1).format({"CWA": "{:.2f}"})
-            st.dataframe(styled_df, use_container_width=True)
+            st.dataframe(styled_df, width="stretch")
 
             if method == "binary":
                 st.caption("🔬 Binary search used — requires exact match, O(log n) performance")
@@ -590,7 +623,7 @@ elif page == "📈 Sort & Analyse":
             return [""] * 3 + [bg]
 
         styled_df = df.style.apply(highlight_cwa, axis=1).format({"CWA": "{:.2f}"})
-        st.dataframe(styled_df, use_container_width=True, height=460)
+        st.dataframe(styled_df, width="stretch", height=460)
 
         st.markdown("---")
         st.markdown("### ⏱️ Algorithm Complexity")
@@ -633,7 +666,7 @@ elif page == "📥 Export Data":
                 data=csv_data,
                 file_name="student_records.csv",
                 mime="text/csv",
-                use_container_width=True,
+                width="stretch",
             )
 
         with col2:
@@ -645,12 +678,12 @@ elif page == "📥 Export Data":
                 data=json_data,
                 file_name="student_records.json",
                 mime="application/json",
-                use_container_width=True,
+                width="stretch",
             )
 
         st.markdown("---")
         st.markdown("### 👀 Preview")
-        st.dataframe(df, use_container_width=True)
+        st.dataframe(df, width="stretch")
 
 
 # ---------------------------------------------------------------------------

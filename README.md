@@ -1,31 +1,50 @@
 # Student Record Management System
 
-## Overview
-A professional, triple-interface academic record system built in Python.
-Supports a rich console (CLI), a Tkinter desktop GUI, and a modern Streamlit web interface.
+**COE 363 — Project**
+
+A Python application to store, search, update, and delete student academic records. It uses a **dictionary** (in-memory hash table keyed by student ID) and **lists** (record collections passed to search and sort routines). Data is persisted to `data.json`.
+
+**Interfaces:** console (CLI), desktop (Tkinter), and web (Streamlit). Run `python main.py` and choose a mode, or use the flags below.
+
+---
+
+## Course requirements (mapping)
+
+| Requirement | Implementation |
+|-------------|----------------|
+| List / array | Lists of student records; algorithms operate on lists |
+| Dictionary | `_store` maps `student_id → record` |
+| Linear search | `algorithms/search.py` |
+| Binary search | `algorithms/search.py` |
+| Bubble, insertion, merge sort | `algorithms/sort.py` |
+| Add (ID, name, course, average) | `models/student.py`, `services/student_service.py` |
+| Update / delete | Service layer + all interfaces |
+| Search by ID or name | Service `search()` + CLI/GUI/Web |
+| Sort by name or average | Service `sort()` + all interfaces |
+| Display all records | All interfaces |
+
+---
 
 ## Features
-| Feature            | CLI | GUI | Web |
-|--------------------|-----|-----|-----|
-| Add Student        | ✅  | ✅  | ✅  |
-| Edit Student       | ✅  | ✅  | ✅  |
-| Delete Student     | ✅  | ✅  | ✅  |
-| Search (Linear)    | ✅  | ✅  | ✅  |
-| Search (Binary)    | ✅  | —   | ✅  |
-| Sort (Bubble)      | ✅  | ✅  | ✅  |
-| Sort (Insertion)   | ✅  | ✅  | ✅  |
-| Sort (Merge)       | ✅  | ✅  | ✅  |
-| CWA Statistics     | ✅  | ✅  | ✅  |
-| Data Persistence   | ✅  | ✅  | ✅  |
-| CSV Export         | ✅  | ✅  | ✅  |
-| JSON Export        | —   | —   | ✅  |
-| Dashboard & Charts | —   | —   | ✅  |
-| Grade Breakdown    | —   | —   | ✅  |
+
+| Feature | CLI | GUI | Web |
+|---------|:---:|:---:|:---:|
+| Add / edit / delete student | ✓ | ✓ | ✓ |
+| Linear search | ✓ | ✓ | ✓ |
+| Binary search | ✓ | — | ✓ |
+| Bubble / insertion / merge sort | ✓ | ✓ | ✓ |
+| Statistics & export | ✓ | ✓ | ✓ |
+| Dashboard & charts | — | — | ✓ |
+
+---
 
 ## Requirements
-- Python 3.10 or higher
-- `tkinter` (included with most Python installations — needed for GUI mode only)
-- `streamlit` (needed for Web mode only)
+
+- Python 3.10+
+- Dependencies: `pip install -r requirements.txt`  
+  (`tkinter` is usually bundled with Python — needed for GUI only.)
+
+---
 
 ## Installation
 
@@ -33,104 +52,80 @@ Supports a rich console (CLI), a Tkinter desktop GUI, and a modern Streamlit web
 pip install -r requirements.txt
 ```
 
-## Running the App
+---
+
+## How to run
 
 ```bash
-# Interactive mode selector
-python main.py
-
-# Launch console directly
-python main.py --cli
-
-# Launch Tkinter GUI directly
-python main.py --gui
-
-# Launch Streamlit web interface
-python main.py --web
+python main.py          # choose interface (console / GUI / web)
+python main.py --cli    # console only
+python main.py --gui     # desktop window
+python main.py --web    # browser (Streamlit)
 ```
 
-## Project Structure
+Web mode: open the URL shown in the terminal (typically `http://localhost:8501`).
+
+---
+
+## Tests
+
+```bash
+pytest tests/test_all.py -v
+```
+
+---
+
+## Project layout
+
 ```
 student_record_system/
-│
-├── models/
-│   ├── __init__.py
-│   └── student.py           # Student schema, factory, & validators
-│
-├── algorithms/
-│   ├── __init__.py
-│   ├── search.py            # Linear search & Binary search
-│   └── sort.py              # Bubble, Insertion & Merge sort
-│
-├── services/
-│   ├── __init__.py
-│   └── student_service.py   # CRUD + algorithm orchestration (business logic)
-│
-├── storage/
-│   ├── __init__.py
-│   └── file_handler.py      # JSON persistence, backup & CSV export
-│
-├── interfaces/
-│   ├── __init__.py
-│   ├── cli.py               # Console menu interface
-│   ├── gui.py               # Tkinter graphical interface
-│   └── web.py               # Streamlit web interface
-│
-├── tests/
-│   └── test_all.py          # Unit tests (pytest)
-│
-├── .streamlit/
-│   └── config.toml          # Streamlit theme & server config
-│
-├── main.py                  # Application entry point
-├── data.json                # Persistent data store (auto-managed, pre-populated)
-├── requirements.txt         # Python dependencies
-├── .gitignore               # Git ignore rules
-└── README.md                # This file
+├── main.py                 # Entry point
+├── data.json               # Saved records
+├── requirements.txt
+├── models/student.py       # Record shape & validation
+├── algorithms/             # search.py, sort.py
+├── services/student_service.py
+├── storage/file_handler.py
+├── interfaces/             # cli.py, gui.py, web.py
+├── tests/test_all.py
+└── .streamlit/config.toml  # Web theme (optional)
 ```
 
-## Data Fields per Student
-| Field    | Type   | Constraints      |
-|----------|--------|------------------|
-| id       | int    | Unique, positive  |
-| name     | str    | Non-empty string  |
-| course   | str    | Non-empty string  |
-| cwa      | float  | 0.0 – 100.0       |
+---
 
-## Algorithm Details
+## Record fields
 
-### Searching
-- **Linear Search** — Scans all records sequentially. Works on any unsorted list. Used for name substring matching.
-- **Binary Search** — Divides the sorted list in half repeatedly for O(log n) performance. Requires the list to be sorted first (done automatically).
+| Field   | Type  | Notes        |
+|---------|-------|--------------|
+| id      | int   | Unique, > 0  |
+| name    | str   | Non-empty    |
+| course  | str   | Non-empty    |
+| cwa     | float | 0.0 – 100.0 (academic average) |
 
-### Sorting
-| Algorithm      | Best   | Average | Worst  | Use Case             |
-|----------------|--------|---------|--------|----------------------|
-| Bubble Sort    | O(n)   | O(n²)   | O(n²)  | Educational demo     |
-| Insertion Sort | O(n)   | O(n²)   | O(n²)  | Nearly-sorted data   |
-| Merge Sort     | O(n log n) | O(n log n) | O(n log n) | All cases (recommended) |
+In `data.json` each record is a JSON object with keys `id`, `name`, `course`, `cwa`.
 
-## Web Interface Features
-The Streamlit web interface provides:
-- **Dashboard** — Metric cards, CWA distribution bar chart, grade breakdown donut chart, and top 5 students
-- **Interactive Data Table** — Sortable, filterable, with CWA colour-coding
-- **Search** — Supports both linear and binary search with real-time results
-- **Sort & Analyse** — Visual algorithm comparison with complexity info
-- **Export** — One-click CSV and JSON downloads directly from the browser
+---
 
-## GUI Keyboard Shortcuts
-```
-Ctrl + N      →  Add new student
-Ctrl + F      →  Focus search bar
-Delete        →  Delete selected student
-Double-click  →  Edit selected student
-Column header →  Sort by that column
-```
+## Algorithms (summary)
 
-## CWA / Grade Bands
-| CWA Range | Grade             | Colour |
-|-----------|-------------------|--------|
-| 70 – 100  | First Class       | Green  |
-| 60 – 69   | Second Class Upper| Blue   |
-| 50 – 59   | Second Class Lower| Yellow |
-| 0  – 49   | Below Average     | Red    |
+**Search:** linear scan; binary search on sorted data (by ID or exact name).
+
+**Sort:** bubble, insertion, or merge — user-selectable, by name, average (cwa), ID, or course.
+
+---
+
+## Desktop GUI shortcuts
+
+| Key | Action |
+|-----|--------|
+| Ctrl+N | Add student |
+| Ctrl+F | Focus search |
+| Delete | Delete selected |
+| Double-click row | Edit |
+| Column header | Sort column |
+
+---
+
+## Repository
+
+https://github.com/Ohm-Kel/student_record_system
